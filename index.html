@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quinceañera Celebration</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            background: linear-gradient(135deg, #ffc9e0 0%, #ffb3d9 100%);
+        }
+
+        /* Intro Animation Section */
+        .intro-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #ffc9e0 0%, #ffb3d9 100%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            transition: opacity 1s ease-out;
+        }
+
+        .intro-overlay.fade-out {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .intro-image {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 5px solid white;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            animation: fadeInScale 1.5s ease-out;
+            margin-bottom: 30px;
+        }
+
+        .intro-text {
+            font-size: 3.5rem;
+            color: white;
+            text-align: center;
+            font-weight: bold;
+            text-shadow: 2px 2px 10px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1.5s ease-out 0.5s both;
+            padding: 0 20px;
+        }
+
+        .intro-subtitle {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.9);
+            text-align: center;
+            animation: fadeInUp 1.5s ease-out 1s both;
+            margin-top: 15px;
+        }
+
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Main Content */
+        .main-content {
+            opacity: 0;
+            transition: opacity 1s ease-in;
+            min-height: 100vh;
+        }
+
+        .main-content.visible {
+            opacity: 1;
+        }
+
+        /* Header */
+        header {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        header h1 {
+            font-size: 2.5rem;
+            color: #ff69b4;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            font-size: 1.2rem;
+            color: #555;
+        }
+
+        /* Menu Section */
+        .menu-section {
+            max-width: 1200px;
+            margin: 50px auto;
+            padding: 0 20px;
+        }
+
+        .menu-title {
+            text-align: center;
+            font-size: 3rem;
+            color: white;
+            margin-bottom: 50px;
+            text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .menu-categories {
+            display: grid;
+            gap: 40px;
+        }
+
+        .menu-category {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            animation: slideInUp 0.8s ease-out;
+        }
+
+        .category-title {
+            font-size: 2rem;
+            color: #ff69b4;
+            margin-bottom: 20px;
+            border-bottom: 3px solid #ffc9e0;
+            padding-bottom: 10px;
+        }
+
+        .menu-items {
+            display: grid;
+            gap: 20px;
+        }
+
+        .menu-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding: 15px;
+            border-left: 4px solid #ffc9e0;
+            background: rgba(255, 201, 224, 0.1);
+            border-radius: 5px;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .menu-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 5px 15px rgba(255, 105, 180, 0.3);
+        }
+
+        .item-info {
+            flex: 1;
+        }
+
+        .item-name {
+            font-size: 1.3rem;
+            color: #333;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .item-description {
+            font-size: 0.95rem;
+            color: #666;
+            font-style: italic;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Footer */
+        footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px 20px;
+            text-align: center;
+            margin-top: 50px;
+            color: #555;
+        }
+
+        footer p {
+            font-size: 1.1rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .intro-text {
+                font-size: 2.5rem;
+            }
+
+            .intro-subtitle {
+                font-size: 1.2rem;
+            }
+
+            header h1 {
+                font-size: 2rem;
+            }
+
+            .menu-title {
+                font-size: 2rem;
+            }
+
+            .category-title {
+                font-size: 1.5rem;
+            }
+
+            .item-name {
+                font-size: 1.1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Intro Animation Overlay -->
+    <div class="intro-overlay" id="introOverlay">
+        <img src="isa.jpeg" alt="Quinceañera Photo" class="intro-image" id="introImage">
+        <div class="intro-text" id="introText">Isa's Quinces</div>
+        <div class="intro-subtitle">Celebrating 15 Years</div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content" id="mainContent">
+        <section class="menu-section">
+            <h2 class="menu-title">Menu</h2>
+
+            <div class="menu-categories">
+                <!-- Tacos -->
+                <div class="menu-category">
+                    <h3 class="category-title">Tacos</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <div class="item-name">Trompo</div>
+                                <div class="item-description">Marinated pork cooked on a vertical spit</div>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <div class="item-name">Asada</div>
+                                <div class="item-description">Grilled beef steak</div>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <div class="item-name">Chorizo</div>
+                                <div class="item-description">Spicy Mexican sausage</div>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <div class="item-name">Campechanos</div>
+                                <div class="item-description">Mixed beef and chorizo</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Beverages -->
+                <div class="menu-category">
+                    <h3 class="category-title">Specialty Drinks</h3>
+                    <div class="menu-items">
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <div class="item-name">Strawberry Soju Cocktail</div>
+                                <div class="item-description">Strawberry-flavored Soju with ice</div>
+                            </div>
+                        </div>
+                        <div class="menu-item">
+                            <div class="item-info">
+                                <div class="item-name">Michelada</div>
+                                <div class="item-description">Beer with lime and tomato juice. Tajin and Chamoy rim</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <footer>
+            <p id="footerMessage">Thank you for celebrating this special day with us!</p>
+        </footer>
+    </div>
+
+    <script>
+        // Intro animation timing and language detection
+        window.addEventListener('DOMContentLoaded', () => {
+            const introOverlay = document.getElementById('introOverlay');
+            const mainContent = document.getElementById('mainContent');
+            const introSubtitle = document.querySelector('.intro-subtitle');
+            const footerMessage = document.getElementById('footerMessage');
+
+            // Detect browser language
+            const userLang = navigator.language || navigator.userLanguage;
+            
+            // Change text based on language
+            if (userLang.startsWith('es')) {
+                introSubtitle.textContent = 'Celebrando 15 Años';
+                footerMessage.textContent = '¡Gracias por celebrar este día especial con nosotros!';
+            }
+
+            // After 4 seconds, fade out intro and show main content
+            setTimeout(() => {
+                introOverlay.classList.add('fade-out');
+                mainContent.classList.add('visible');
+                
+                // Remove intro overlay from DOM after animation completes
+                setTimeout(() => {
+                    introOverlay.style.display = 'none';
+                }, 1000);
+            }, 4000);
+        });
+    </script>
+</body>
+</html>
